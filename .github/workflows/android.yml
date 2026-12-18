@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -52,3 +55,12 @@ jobs:
         with:
           name: AV-SYSTEM-apk
           path: AV-SYSTEM.apk
+
+      - name: Pubblica in Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: APK Android (ultima versione)
+          body: Scarica AV-SYSTEM.apk e installalo sul telefono.
+          files: AV-SYSTEM.apk
+          make_latest: true
