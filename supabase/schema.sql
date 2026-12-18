@@ -109,3 +109,8 @@ drop policy if exists "backups_admin" on storage.objects;
 create policy "backups_admin" on storage.objects for all to authenticated
   using (bucket_id = 'backups' and public.my_role() in ('admin','segreteria'))
   with check (bucket_id = 'backups' and public.my_role() in ('admin','segreteria'));
+
+-- Permessi API per gli utenti loggati (anon non ha accesso)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+revoke all on all tables in schema public from anon;
